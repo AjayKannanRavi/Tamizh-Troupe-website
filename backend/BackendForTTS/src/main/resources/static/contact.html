@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact — Tamizh Troupe Services</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container nav">
+        <div class="brand">
+            <a href="index.html" class="brand-link">
+                <img src="./images/Company-Logo.png" alt="Tamizh Troupe Logo" class="brand-logo">
+                <span class="brand-name"></span>
+            </a>
+        </div>
+
+        <nav class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="cta">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container" style="padding:40px 0">
+    <h1>Contact Us</h1>
+    <div class="contact-grid">
+        <div>
+            <p style="color:var(--muted)">Email:thetechtroupe@gmail.com<br>Phone: +91 9597237743</p>
+            <div class="card" style="margin-top:18px">
+                <h3>Office Location</h3>
+                <!-- replace the src with your actual embedded map if needed -->
+                <iframe
+                        style="width:100%; height:220px; border:0;"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3912.2966228686532!2d77.54792207481319!3d11.313016388870203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9132f4f89e445%3A0x81f682bd38f8a702!2sErode%20Sengunthar%20Engineering%20College!5e0!3m2!1sen!2sin!4v1754462712257!5m2!1sen!2sin"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+            </div>
+        </div>
+
+        <div>
+            <form id="contactForm" class="card" onsubmit="submitContact(event)">
+                <label for="name">Name</label>
+                <input id="name" name="name" required class="input" />
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required class="input" />
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+                <div style="margin-top:12px">
+                    <button type="submit" class="btn" style="background:var(--blue);color:#fff">Send Message</button>
+                </div>
+                <div id="status" style="margin-top:10px;color:var(--muted)"></div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">© <span id="year"></span> Tamizh Troupe Services</div>
+</footer>
+<script>
+    fetch('http://localhost:8080/api/contact', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify(payload)
+})
+
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    async function submitContact(e){
+      e.preventDefault();
+      const status = document.getElementById('status');
+      status.innerText = 'Sending...';
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+
+      try {
+        const res = await fetch('http://localhost:8080/api/contact', { // Corrected URL
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(payload)
+        });
+
+        if(res.ok){
+          status.innerText = '✅ Message sent — we will contact you soon.';
+          document.getElementById('contactForm').reset();
+        } else {
+          const text = await res.text();
+          status.innerText = '❌ Error: ' + text;
+        }
+      } catch(err){
+        status.innerText = '⚠️ Network error — is backend running?';
+        console.error(err);
+      }
+    }
+</script>
+
+</body>
+</html>

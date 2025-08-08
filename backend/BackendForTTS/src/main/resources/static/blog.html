@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Blog — Tamizh Troupe Services</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container nav">
+        <div class="brand">
+            <a href="index.html" class="brand-link">
+                <img src="./images/Company-Logo.png" alt="Tamizh Troupe Logo" class="brand-logo">
+                <span class="brand-name"></span>
+            </a>
+        </div>
+
+        <nav class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="cta">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1 class="section-title">Latest News</h1>
+
+    <div class="blog-grid">
+        <!-- Blog 1 -->
+        <article class="blog-item">
+            <img src="./images/blog images/blog1.png" alt="Welcome to our new site">
+            <div class="blog-content">
+                <h3>Welcome to our new site</h3>
+                <p class="date">Feb 2025</p>
+                <p class="excerpt">We’re excited to launch our brand-new website with improved navigation, fresh designs, and more resources for your business growth.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article class="blog-item">
+            <img src="./images/blog images/blog2.png" alt="Marketing tips">
+            <div class="blog-content">
+                <h3>5 Marketing Tips for Small Businesses</h3>
+                <p class="date">Feb 2025</p>
+                <p class="excerpt">Boost your brand effectively with these practical and cost-friendly marketing strategies every small business can use.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    © <span id="year"></span> Tamizh Troupe Services
+</footer>
+
+<script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Tamizh Troupe Services</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+
+  <div class="container nav">
+   <div class="brand">
+  <a href="index.html" class="brand-link">
+    <img src="/frontend/images/Company-Logo.png" alt="Tamizh Troupe Logo" class="brand-logo">
+    <span class="brand-name"></span>
+  </a>
+</div>
+
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1 class="h-title">Empowering Businesses, Delivering Excellence</h1>
+      <p class="h-sub">Tamizh Troupe Services provides consulting, marketing, and development solutions to help your brand grow.</p>
+      <div class="h-cta">
+        <a class="btn btn-outline" href="services.html">Explore Services</a>
+        <a class="btn" href="contact.html" style="background:var(--blue);color:white">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>Featured Services</h2>
+<div class="services-grid">
+  <a href="consulting.html" class="service">
+    📋<h4>Consulting</h4>
+    <p class="h-sub">Strategy & planning</p>
+  </a>
+  <a href="marketing.html" class="service">
+    📣<h4>Marketing</h4>
+    <p class="h-sub">SEO & social media</p>
+  </a>
+  <a href="development.html" class="service">
+    💻<h4>Development</h4>
+    <p class="h-sub">Web & mobile apps</p>
+  </a>
+</div>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Tamizh Troupe Services
+</footer>
+<script>document.getElementById('year').innerText=new Date().getFullYear();</script>
+</body>
+</html>

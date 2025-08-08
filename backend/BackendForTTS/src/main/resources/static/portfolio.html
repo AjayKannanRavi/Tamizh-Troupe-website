@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Portfolio — Tamizh Troupe Services</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+
+    <div class="container nav">
+        <div class="brand">
+            <a href="index.html" class="brand-link">
+                <img src="./images/Company-Logo.png" alt="Tamizh Troupe Logo" class="brand-logo">
+                <span class="brand-name"></span>
+            </a>
+        </div>
+
+        <nav class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="cta">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1 class="section-title">Our Projects</h1>
+
+    <p class="lead" style="text-align:center; max-width:900px; margin: 0 auto 24px;">
+        A selection of projects I’ve built — from responsive frontends to AI-driven systems. Click any project to view details.
+    </p>
+
+    <div class="port-grid">
+        <!-- Project 1 -->
+        <article class="port-item" tabindex="0">
+            <div class="port-media">
+                <img src="./images/favicon.png" alt="Omnifood web app screenshot">
+            </div>
+            <div class="port-body">
+                <h3>Omnifood — Online Food Ordering</h3>
+                <p class="muted">Responsive web app for online food ordering built with HTML, CSS and JavaScript. Focus on usability across devices.</p>
+                <div class="port-actions">
+                    <button class="btn btn-sm" data-project="omnifood">View</button>
+                    <a href="#" class="link">Live (if available)</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="port-item" tabindex="0">
+            <div class="port-media">
+                <img src="./images/blog image.jpeg" alt="BlogSpot project screenshot">
+            </div>
+            <div class="port-body">
+                <h3>BlogSpot — Full-Stack Blog Platform</h3>
+                <p class="muted">Full-stack blogging platform using React, Node.js, Express and MongoDB. Features user CRUD, posts, and comments.</p>
+                <div class="port-actions">
+                    <button class="btn btn-sm" data-project="blogspot">View</button>
+                    <a href="#" class="link">Repo</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="port-item" tabindex="0">
+            <div class="port-media">
+                <img src="./images/traffic.png" alt="AI traffic signal control system">
+            </div>
+            <div class="port-body">
+                <h3>AI-Based Dynamic Traffic Signal Control</h3>
+                <p class="muted">YOLOv5 + OpenCV + Java system to detect vehicles and prioritize emergency vehicles, dynamically adjusting signals.</p>
+                <div class="port-actions">
+                    <button class="btn btn-sm" data-project="traffic">View</button>
+                    <a href="https://doi.org/10.1109/ICPCSN65854.2025.11035294" target="_blank" rel="noopener" class="link">Paper</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    © <span id="year"></span> Tamizh Troupe Services
+</footer>
+
+<!-- Modal for project details -->
+<div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-content" role="document">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-body">
+            <h2 id="modalTitle"></h2>
+            <img id="modalImage" src="" alt="" style="max-width:100%; border-radius:8px; margin:12px 0;">
+            <p id="modalDesc"></p>
+            <ul id="modalList"></ul>
+            <div style="margin-top:12px;">
+                <a id="modalLink" class="btn" href="#" target="_blank" rel="noopener">Open Link</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Year in footer
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Project details data
+    const projects = {
+      omnifood: {
+        title: 'Omnifood — Online Food Ordering',
+        img: 'images/omnifood-demo.jpg',
+        desc: 'Developed a responsive and user-friendly web application for online food ordering. Built with HTML, CSS and JavaScript; focused on performance and cross-device design.',
+        bullets: [
+          'Responsive layouts and components',
+          'Fast navigation and UX improvements',
+          'Deployed demo and cross-browser tested'
+        ],
+        link: '#'
+      },
+      blogspot: {
+        title: 'BlogSpot — Full-Stack Blog Platform',
+        img: 'images/blogspot-demo.jpg',
+        desc: 'Full-stack application using React (frontend), Node.js & Express (backend), and MongoDB. Provides user authentication, post creation, editing and commenting.',
+        bullets: [
+          'React + REST APIs',
+          'JWT-based auth and protected routes',
+          'CRUD for posts with rich text support'
+        ],
+        link: '#'
+      },
+      traffic: {
+        title: 'AI-Based Dynamic Traffic Signal Control',
+        img: 'images/traffic-demo.jpg',
+        desc: 'Intelligent traffic signal control using YOLOv5, OpenCV and Java. Detects vehicles and emergency vehicles to prioritize signal timing, improving response times.',
+        bullets: [
+          'Object detection with YOLOv5',
+          'Real-time signal adjustment',
+          'Published in IEEE conference'
+        ],
+        link: 'https://doi.org/10.1109/ICPCSN65854.2025.11035294'
+      }
+    };
+
+    // Modal logic
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalList = document.getElementById('modalList');
+    const modalLink = document.getElementById('modalLink');
+    const closeBtn = modal.querySelector('.modal-close');
+
+    document.querySelectorAll('[data-project]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-project');
+        const p = projects[key];
+        if (!p) return;
+        modalTitle.textContent = p.title;
+        modalImage.src = p.img;
+        modalImage.alt = p.title + ' screenshot';
+        modalDesc.textContent = p.desc;
+        modalList.innerHTML = p.bullets.map(b => '<li>' + b + '</li>').join('');
+        modalLink.href = p.link || '#';
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.add('open');
+        // trap focus (simple)
+        closeBtn.focus();
+      });
+    });
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.classList.remove('open');
+    }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+</script>
+</body>
+</html>
